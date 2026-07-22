@@ -1,0 +1,120 @@
+/*
+ * SakshamAI design tokens — the single source of truth from DESIGN.md.
+ * Direction: "Sodium Command — Refinery Nightshift". Warm crude-dark substrate,
+ * sodium-vapor amber as the single system accent, brass/bronze structure.
+ * ZERO blue anywhere — by design constraint.
+ *
+ * RGB channels (space-separated) so Tailwind `rgb(var(--x) / <alpha>)` and
+ * imperative consumers (Mapbox, Recharts via chartTokens.ts) both read them.
+ *
+ * Dark mode is the default (:root). Light mode overrides under :root.light.
+ * Theme is toggled by adding `.light` (or `.dark`) on <html>.
+ *
+ * Semantic rules (non-negotiable):
+ *  - `beacon` (Sodium) = brand + interactive + focus + selection + primary CTA.
+ *    It is the ONLY accent. Never used to encode operational risk.
+ *  - `tier-*` = operational risk ONLY. Never used for chrome, categories,
+ *    or data-quality states.
+ *  - Categorical series (`cat-*`) are deliberately muted below tier saturation
+ *    so unrelated chart categories can never be misread as risk.
+ *  - Trust/data-quality states use the neutral family + glyph/pattern
+ *    (see chartTokens.ts TRUST_STATES) — never color alone, never the risk ramp.
+ */
+:root,
+:root.dark {
+  /* Core — dark (sodium-lit nightshift register) */
+  --c-abyss: 13 11 8; /* #0D0B08  Crude — app background */
+  --c-hull: 23 19 16; /* #171310  Graphite — panel surface */
+  --c-steel: 34 28 22; /* #221C16  Cast — elevated, inputs, hover */
+  --c-rule: 58 47 35; /* #3A2F23  Bronze — subtle borders, hairlines */
+  --c-rule-hi: 90 74 52; /* #5A4A34  Brass — emphasis rules, interactive boundaries */
+  --c-ink: 242 235 221; /* #F2EBDD  Bone — primary text */
+  --c-haze: 169 154 131; /* #A99A83  Sand — secondary text, labels */
+
+  /* Sodium — the single accent, with a tonal interaction scale */
+  --c-beacon: 255 158 44; /* #FF9E2C  Sodium — canonical accent */
+  --c-beacon-hi: 255 179 92; /* #FFB35C  hover / highlighted */
+  --c-beacon-deep: 224 132 21; /* #E08415  pressed / active */
+
+  /* Risk tiers (semantic, fixed, operational risk ONLY) */
+  --c-tier-optimal: 61 174 107; /* #3DAE6B  Emerald */
+  --c-tier-friction: 231 185 58; /* #E7B93A  Gold (pushed yellow, off the Sodium hue) */
+  --c-tier-disruption: 228 105 31; /* #E4691F  Burnt */
+  --c-tier-crisis: 229 72 77; /* #E5484D  Signal red */
+
+  /* Categorical data series — muted materials, saturation kept below tiers.
+   * For corridors / refineries / vessels / suppliers / crude grades / agents.
+   * Beyond 6 series, differentiate with dash patterns + markers, not new hues. */
+  --c-cat-1: 201 111 74; /* terracotta */
+  --c-cat-2: 163 160 92; /* olive */
+  --c-cat-3: 194 113 135; /* rosewood */
+  --c-cat-4: 127 169 140; /* sage */
+  --c-cat-5: 156 107 63; /* copper */
+  --c-cat-6: 224 213 184; /* parchment */
+
+  /*
+   * Legacy aliases — map the previous build's token names onto the palette
+   * so pre-rebuild components adopt the identity without a mass rename.
+   * These resolve at use-time, so they follow light-mode overrides too.
+   * Retired progressively as each portal is reskinned (Phase 4).
+   * `marigold` folds into the single-accent model: it now aliases Sodium.
+   * Consumers using it for critical *status* migrate to tier-crisis in Phase 4.
+   */
+  --c-void: var(--c-abyss);
+  --c-surface: var(--c-hull);
+  --c-elevated: var(--c-steel);
+  --c-hairline: var(--c-rule);
+  --c-mute: var(--c-haze);
+  --c-signal: var(--c-beacon);
+  --c-marigold: var(--c-beacon);
+
+  /* Elevation — layered-surface depth, theme-tuned (U1 visual system pass).
+   * e1: resting panel · e2: raised (slide-overs, menus, popovers). Dark keeps
+   * depth via darkness itself, so shadows stay minimal; light needs real
+   * shadows to separate warm-white panels from the ash background. */
+  --elev-1: 0 1px 0 0 rgb(var(--c-rule) / 0.4), 0 8px 24px -16px rgb(0 0 0 / 0.6);
+  --elev-2: 0 1px 0 0 rgb(var(--c-rule) / 0.5), 0 24px 48px -20px rgb(0 0 0 / 0.75);
+
+  color-scheme: dark;
+}
+
+:root.light {
+  /* Core — light (daylight command view: cast concrete, not AI-cream).
+   * U1 depth pass: background pushed a step darker and borders lightened so
+   * warm-white panels visibly FLOAT on the ash field instead of blending
+   * into one flat beige plane. */
+  --c-abyss: 221 216 205; /* #DDD8CD  Ash, deepened — app background */
+  --c-hull: 251 250 247; /* #FBFAF7  Warm white — panel surface */
+  --c-steel: 233 229 220; /* #E9E5DC  Limestone, lifted — elevated, inputs, hover */
+  --c-rule: 200 191 174; /* #C8BFAE  Taupe — subtle borders */
+  --c-rule-hi: 169 156 133; /* #A99C85  emphasis rules, interactive boundaries */
+  --c-ink: 36 28 18; /* #241C12  Espresso — primary text */
+  --c-haze: 100 88 70; /* #645846  Umber, deepened for AA (≥4.5) on the darker ash bg */
+
+  /* Sodium — darkened for AA on light paper (≥4.5:1 on panel + button text);
+   * hover/pressed darken further. #B4670C failed AA at 4.12:1 → deepened. */
+  --c-beacon: 168 95 8; /* #A85F08  Sodium-deep */
+  --c-beacon-hi: 141 80 7; /* #8D5007  hover */
+  --c-beacon-deep: 115 65 6; /* #734106  pressed / active */
+
+  /* Risk tiers — darkened for AA on light paper */
+  --c-tier-optimal: 31 143 82; /* #1F8F52 */
+  --c-tier-friction: 154 122 22; /* #9A7A16 */
+  --c-tier-disruption: 180 83 26; /* #B4531A */
+  --c-tier-crisis: 192 52 45; /* #C0342D */
+
+  /* Categorical series — darkened for AA on light paper */
+  --c-cat-1: 166 78 44;
+  --c-cat-2: 110 107 46;
+  --c-cat-3: 156 74 99;
+  --c-cat-4: 78 122 94;
+  --c-cat-5: 122 78 36;
+  --c-cat-6: 138 123 78;
+
+  /* Elevation — light panels need real shadows to separate from the ash
+   * field; soft, warm-tinted (never pure black on warm paper). */
+  --elev-1: 0 1px 2px 0 rgb(60 48 30 / 0.1), 0 10px 28px -18px rgb(60 48 30 / 0.35);
+  --elev-2: 0 2px 4px 0 rgb(60 48 30 / 0.12), 0 28px 56px -24px rgb(60 48 30 / 0.45);
+
+  color-scheme: light;
+}

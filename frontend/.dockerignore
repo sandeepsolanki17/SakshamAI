@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.github
+# .env
+.env.local
+*.log
+backend/sakshamai.db
+backend/__pycache__

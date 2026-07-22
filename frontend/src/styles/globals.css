@@ -1,0 +1,175 @@
+@import './tokens.css';
+
+/* Fonts (self-hosted via @fontsource — no external network calls) */
+@import '@fontsource/sarpanch/500.css';
+@import '@fontsource/sarpanch/600.css';
+@import '@fontsource/sarpanch/700.css';
+@import '@fontsource/sarpanch/900.css';
+@import '@fontsource/mukta/400.css';
+@import '@fontsource/mukta/500.css';
+@import '@fontsource/mukta/600.css';
+@import '@fontsource/mukta/700.css';
+@import '@fontsource/rozha-one/400.css';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+
+/* Mapbox GL base styles */
+@import 'mapbox-gl/dist/mapbox-gl.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: rgb(var(--c-rule));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* Give anchored sections room under the fixed landing masthead. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+
+  body {
+    @apply bg-abyss text-ink antialiased;
+    font-family: 'Mukta', system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-beacon));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--c-beacon) / 0.3);
+    color: rgb(var(--c-ink));
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--c-abyss));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-rule));
+    border: 2px solid rgb(var(--c-abyss));
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--c-haze) / 0.5);
+  }
+}
+
+@layer components {
+  /* Tracked uppercase eyebrow used across the app. */
+  .eyebrow {
+    @apply font-mono text-2xs uppercase tracking-ribbon text-haze;
+  }
+
+  /*
+   * Signature instrument numerals (Gauge, StatTile, SPR readout).
+   * Slightly tightened tracking + tabular figures so digits sit like a
+   * physical counter. Previously referenced but undefined — now real.
+   */
+  .display-expanded {
+    letter-spacing: -0.02em;
+    font-feature-settings: 'tnum' 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * Jali lattice — a low-opacity Indian-architecture lattice texture applied to
+   * key panels / hero surfaces. Restraint: ~5% opacity. Craft, not ornament.
+   */
+  .jali {
+    position: relative;
+  }
+  .jali::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image:
+      repeating-linear-gradient(45deg, rgb(var(--c-rule-hi)) 0 1px, transparent 1px 14px),
+      repeating-linear-gradient(-45deg, rgb(var(--c-rule-hi)) 0 1px, transparent 1px 14px);
+    -webkit-mask-image: radial-gradient(circle at center, black, transparent 78%);
+    mask-image: radial-gradient(circle at center, black, transparent 78%);
+  }
+}
+
+/* Respect reduced motion globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mapbox control restyle to match the command shell. */
+.mapboxgl-ctrl-logo,
+.mapboxgl-ctrl-attrib {
+  opacity: 0.5;
+}
+.mapboxgl-popup-content {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+.mapboxgl-popup-tip {
+  display: none;
+}
+/* Grabbing cursor during map drag — completes grab → pointer → grabbing */
+.mapboxgl-canvas:active {
+  cursor: grabbing !important;
+}
+
+/*
+ * Recharts tooltip contrast — Recharts injects inline `color: #666` on the
+ * label and per-series item text, which reads as near-black on the dark
+ * command surface. Force theme-correct foregrounds so every tooltip stays
+ * legible without touching each Tooltip call site.
+ */
+.recharts-tooltip-wrapper .recharts-default-tooltip,
+.recharts-tooltip-wrapper .recharts-tooltip-label,
+.recharts-tooltip-wrapper .recharts-tooltip-item,
+.recharts-tooltip-wrapper .recharts-tooltip-item-name,
+.recharts-tooltip-wrapper .recharts-tooltip-item-separator,
+.recharts-tooltip-wrapper .recharts-tooltip-item-unit {
+  color: rgb(var(--c-ink)) !important;
+}
+.recharts-tooltip-wrapper .recharts-tooltip-label {
+  color: rgb(var(--c-haze)) !important;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px !important;
+}
+.recharts-tooltip-wrapper .recharts-tooltip-item-value {
+  color: rgb(var(--c-ink)) !important;
+  font-variant-numeric: tabular-nums;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.55) !important;
+}
+

@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sakshamai-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - EIA_API_KEY=${EIA_API_KEY:-}
+      - AISSTREAM_API_KEY=${AISSTREAM_API_KEY:-}
+      # No insecure fallback: set JWT_SECRET_KEY in your shell/CI env before
+      # running compose in production (see backend/.env.example).
+      - SECRET_KEY=${JWT_SECRET_KEY}
+      - DATABASE_URL=${DATABASE_URL:-sqlite+aiosqlite:///./data/sakshamai.db}
+      # No wildcard fallback: set CORS_ORIGINS to your real frontend domain(s).
+      - CORS_ORIGINS=${CORS_ORIGINS:-["http://localhost:5173"]}
+    volumes:
+      - sqlite-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - saksham-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sakshamai-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - saksham-network
+
+volumes:
+  sqlite-data:
+    driver: local
+
+networks:
+  saksham-network:
+    driver: bridge
